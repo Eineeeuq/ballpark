@@ -1791,13 +1791,15 @@ function drawIcon(canvas, key){
   c.clearRect(0, 0, canvas.width, canvas.height);
   ic.rows.forEach((row, y) => [...row].forEach((ch, x) => { if (ch !== "." && ic.pal[ch]) { c.fillStyle = ic.pal[ch]; c.fillRect(x, y, 1, 1); } }));
 }
+// Link at the end of every shared result, so friends can tap straight in.
+const SHARE_URL = "https://eineeeuq.github.io/ballpark/";
 function shareText(rec){
   const extras = rec.rows.filter(r => r.stamp).map(() => "🛂").join("") + "";
   const combo = rec.bestCombo >= 2 ? ` · 🔥 ${rec.bestCombo}-stall combo` : "";
   const nT = rec.rows.filter(r => r.ticket || r.e === "🎟️").length;
   const tk = nT ? `\n🎟️ ${nT > 1 ? nT + " prize tickets" : "Won a prize ticket"} (within 1%)` : "";
   const rk = rankFor(rec.total);
-  return `Haggle Hour ${rec.no ? "#"+rec.no : "(practice)"} 🏮 ${rec.theme}\n${rec.rows.map(r => r.e).join("")}${extras ? " " + extras : ""}\n🪙 ${rec.total} coins · ${rk.emoji} ${rk.name}${combo}${tk}`;
+  return `Haggle Hour ${rec.no ? "#"+rec.no : "(practice)"} 🏮 ${rec.theme}\n${rec.rows.map(r => r.e).join("")}${extras ? " " + extras : ""}\n🪙 ${rec.total} coins · ${rk.emoji} ${rk.name}${combo}${tk}\n${SHARE_URL}`;
 }
 function end(rec, fresh, stats, pending){
   stats = stats || store();
@@ -1827,7 +1829,7 @@ function end(rec, fresh, stats, pending){
       <div class="stat px-dark"><div class="n">${(stats.tickets||[]).length}</div><div class="l">Prize tickets</div></div>
       ${SPEND_IT ? `<div class="stat px-dark"><div class="n">${owned}</div><div class="l">Passport stamps</div></div>` : ""}</div>
     <label class="sr" for="share">Share text</label>
-    <textarea class="sharetext" id="share" rows="3" readonly>${esc(txt)}</textarea>
+    <textarea class="sharetext" id="share" rows="5" readonly>${esc(txt)}</textarea>
     <div class="actions"><button class="btn" id="copyBtn">Copy result</button><button class="btn ghost" id="lobbyBtn">Back to the entrance</button></div>
     ${rec.practice ? "" : `<p class="next">Next market (${esc(puzzleFor(N+1).theme)}) opens in <b id="cd">--:--:--</b></p>`}`;
   $("#copyBtn").onclick = async () => {
