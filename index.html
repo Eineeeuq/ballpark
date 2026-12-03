@@ -1832,6 +1832,7 @@ function end(rec, fresh, stats, pending){
     <textarea class="sharetext" id="share" rows="5" readonly>${esc(txt)}</textarea>
     <div class="actions"><button class="btn" id="copyBtn">Copy result</button><button class="btn ghost" id="lobbyBtn">Back to the entrance</button></div>
     ${rec.practice ? "" : `<p class="next">Next market (${esc(puzzleFor(N+1).theme)}) opens in <b id="cd">--:--:--</b></p>`}`;
+  { const sh = $("#share"); if (sh){ sh.style.height = "auto"; sh.style.height = (sh.scrollHeight + 4) + "px"; } }
   $("#copyBtn").onclick = async () => {
     const b = $("#copyBtn");
     try { await navigator.clipboard.writeText(txt); b.textContent = "Copied!"; }
